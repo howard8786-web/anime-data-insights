@@ -1,0 +1,237 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="theme-color" content="#f4f8fb" />
+  <meta name="description" content="日本動畫觀眾口碑與作品屬性分析互動式儀表板" />
+  <title>日本動畫數據觀測站｜Anime Data Insights</title>
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <div class="top-progress" id="topProgress"></div>
+  <header class="site-header">
+    <a class="brand" href="#top" aria-label="回到首頁">
+      <span class="brand-mark" aria-hidden="true"><i></i><i></i><i></i></span>
+      <span class="brand-copy">
+        <strong>ANIME DATA INSIGHTS</strong>
+        <small>日本動畫數據觀測站</small>
+      </span>
+    </a>
+    <nav class="main-nav" aria-label="主要導覽">
+      <a href="#overview" class="nav-link active">總覽</a>
+      <a href="#audience" class="nav-link">人氣與口碑</a>
+      <a href="#attributes" class="nav-link">作品與產業分析</a>
+      <a href="#methodology" class="nav-link">資料說明</a>
+    </nav>
+    <button class="mobile-menu" id="mobileMenu" aria-label="開啟導覽" aria-expanded="false">☰</button>
+  </header>
+
+  <main id="top">
+    <section class="hero" id="overview">
+      <div class="hero-copy">
+        <div class="eyebrow"><span class="eyebrow-dot"></span> JAPANESE ANIMATION · DATA STORY</div>
+        <h1>日本動畫數據<br /><span>觀測站</span></h1>
+        <p class="hero-description">用簡單的篩選與圖表，快速了解日本動畫的人氣、評價與作品特色。</p>
+        <div class="hero-meta">
+          <span><b id="datasetCount">15,120</b> 部納入分析作品</span>
+          <span class="meta-divider"></span>
+          <span>資料來源：MyAnimeList 清理資料集</span>
+        </div>
+      </div>
+      <div class="hero-art" aria-hidden="true">
+        <div class="orb orb-one"></div><div class="orb orb-two"></div><div class="orb orb-three"></div>
+        <div class="hero-grid"></div>
+        <div class="hero-art-label"><span>ANIME</span><strong>DATA<br />VISUALIZATION</strong><small>15K+ TITLES · 10 QUESTIONS</small></div>
+        <div class="hero-float float-a">收藏人氣 <b>↗</b></div>
+        <div class="hero-float float-b">觀眾口碑 <b>◎</b></div>
+      </div>
+    </section>
+
+    <section class="quick-guide" aria-label="儀表板使用方式">
+      <div class="quick-guide-heading"><strong>第一次使用？照著 3 步驟就能開始</strong><span>不設定條件也可以直接看全部圖表</span></div>
+      <div class="quick-guide-steps">
+        <div class="guide-step"><span class="guide-number">1</span><div><strong>選擇條件</strong><small>年份、播映形式、年齡分級或集數</small></div></div>
+        <div class="guide-step"><span class="guide-number">2</span><div><strong>查看圖表</strong><small>所有數據會依條件同步更新</small></div></div>
+        <div class="guide-step"><span class="guide-number">3</span><div><strong>點擊查看細節</strong><small>點作品可查看封面及詳細資料</small></div></div>
+      </div>
+    </section>
+
+    <section class="filter-section surface-card" aria-labelledby="filterTitle">
+      <div class="section-heading compact-heading">
+        <div>
+          <div class="eyebrow">EXPLORE THE DATA</div>
+          <h2 id="filterTitle">① 選擇想看的動畫條件</h2>
+          <p>可以只選一項，也可以不選；所有圖表都會一起更新。</p>
+        </div>
+        <button class="btn btn-quiet" id="resetFilters"><span aria-hidden="true">↺</span> 回到全部資料</button>
+      </div>
+      <div class="filter-grid">
+        <div class="filter-control year-control">
+          <div class="filter-label-row"><label>首播年份</label><span class="filter-note" id="yearLabel">全部年份（含未知）</span></div>
+          <div class="year-selects">
+            <label class="select-wrap"><span>起始</span><select id="yearFrom" aria-label="起始年份"></select></label>
+            <span class="year-dash">—</span>
+            <label class="select-wrap"><span>結束</span><select id="yearTo" aria-label="結束年份"></select></label>
+          </div>
+          <label class="check-line"><input type="checkbox" id="includeUnknownYear" checked /><span>包含首播年份未知作品</span></label>
+        </div>
+        <div class="filter-control">
+          <div class="filter-label-row"><label>播映形式 Type</label><button class="mini-action" data-action="all-types">全選</button></div>
+          <div class="chip-group" id="typeOptions"></div>
+        </div>
+        <div class="filter-control">
+          <div class="filter-label-row"><label>年齡分級 Rating</label><button class="mini-action" data-action="default-ratings">還原預設</button></div>
+          <div class="chip-group" id="ratingOptions"></div>
+          <div class="filter-note small-note">已移除 Type：Unknown，以及 Rating：Unknown、Rx - Hentai；這些作品不列入任何圖表與統計。</div>
+        </div>
+        <div class="filter-control">
+          <div class="filter-label-row"><label>總集數範圍</label><span class="filter-note">沿用 Power BI 分組</span></div>
+          <div class="episode-options" id="episodeOptions">
+            <label class="episode-option"><input type="checkbox" value="short" checked /><span>100 集以下<small>主流篇幅</small></span></label>
+            <label class="episode-option"><input type="checkbox" value="long" checked /><span>超過 100 集<small>長壽番</small></span></label>
+          </div>
+        </div>
+      </div>
+      <div class="active-filter-row">
+        <div class="active-filter-copy"><span class="live-dot"></span><span>目前顯示：</span><strong id="filteredCount">—</strong><span>部作品</span></div>
+        <div class="active-chips" id="activeChips"></div>
+      </div>
+    </section>
+
+    <section class="kpi-grid" aria-label="整體指標">
+      <article class="kpi-card">
+        <div class="kpi-top"><span class="kpi-icon icon-blue">▤</span><span class="kpi-caption">DATASET SIZE</span></div>
+        <div class="kpi-value" id="kpiCount">—</div><div class="kpi-label">符合條件作品數</div><div class="kpi-foot" id="kpiCountFoot">目前篩選結果</div>
+      </article>
+      <article class="kpi-card">
+        <div class="kpi-top"><span class="kpi-icon icon-lilac">✦</span><span class="kpi-caption">AVERAGE SCORE</span></div>
+        <div class="kpi-value" id="kpiScore">—</div><div class="kpi-label">網友平均評分</div><div class="kpi-foot" id="kpiScoreFoot">以有評分作品計算</div>
+      </article>
+      <article class="kpi-card">
+        <div class="kpi-top"><span class="kpi-icon icon-cyan">◎</span><span class="kpi-caption">AVERAGE MEMBERS</span></div>
+        <div class="kpi-value" id="kpiMembers">—</div><div class="kpi-label">平均收藏人數</div><div class="kpi-foot">每部作品平均收藏</div>
+      </article>
+      <article class="kpi-card">
+        <div class="kpi-top"><span class="kpi-icon icon-mint">♥</span><span class="kpi-caption">FAVORITE RATE</span></div>
+        <div class="kpi-value" id="kpiFavorite">—</div><div class="kpi-label">整體最愛比例</div><div class="kpi-foot">總最愛人數 ÷ 總收藏人數</div>
+      </article>
+    </section>
+
+    <div class="chart-howto"><span class="chart-howto-icon">i</span><span><strong>② 看圖表</strong>　點擊分類可篩選；點擊排行榜中的動畫，可開啟封面與作品資訊。</span></div>
+
+    <section class="analysis-section" id="audience">
+      <div class="section-heading">
+        <div><div class="eyebrow">01 — AUDIENCE & REPUTATION</div><h2>人氣與觀眾口碑</h2><p>從收藏規模、作品型態到觀眾評價，理解日本動畫的受歡迎程度。</p></div>
+        <span class="section-index">01 / 02</span>
+      </div>
+      <div class="chart-grid">
+        <article class="chart-card span-2" id="card-q1">
+          <div class="chart-header"><div><div class="chart-kicker">QUESTION 01</div><h3>全球收藏人數 TOP 10</h3><p>依收藏人數排序，聚焦日文名稱有資料的作品。</p></div><span class="chart-type">排名分析</span></div>
+          <div class="chart-body" id="chart-q1"></div>
+          <div class="chart-footnote action-hint">↗ 點擊任一作品，即可查看封面與詳細資料。</div>
+        </article>
+        <article class="chart-card" id="card-q2">
+          <div class="chart-header"><div><div class="chart-kicker">QUESTION 02</div><h3>播映形式分布</h3><p>不同播映形式的作品數量與佔比。</p></div><span class="chart-type">市場結構</span></div>
+          <div class="chart-body" id="chart-q2"></div>
+          <div class="chart-footnote">已排除 Type = Unknown；點選任一形式，可查看該類作品在其他指標的表現。</div>
+        </article>
+        <article class="chart-card" id="card-q3">
+          <div class="chart-header"><div><div class="chart-kicker">QUESTION 03</div><h3>歷年網友平均評分</h3><p>觀察首播年份與平均評分的變化。</p></div><span class="chart-type">時間趨勢</span></div>
+          <div class="chart-body canvas-wrap"><canvas id="chart-q3" height="270"></canvas><div class="canvas-tooltip" id="tip-q3"></div></div>
+          <div class="chart-legend"><span><i class="legend-square"></i>作品數量</span><span><i class="legend-line"></i>平均評分</span></div>
+          <div class="chart-footnote">年份未填者不納入年度折線；作品數與評分分別使用左、右尺度。</div>
+        </article>
+        <article class="chart-card span-2" id="card-q4">
+          <div class="chart-header"><div><div class="chart-kicker">QUESTION 04</div><h3>收藏人數與網友評分的關聯</h3><p>每個點代表一部動畫；收藏人數採對數刻度，避免高人氣作品壓縮其他資料。</p></div><span class="chart-type">關聯分析</span></div>
+          <div class="correlation-strip"><div><span>Spearman 等級相關係數</span><strong id="corrScore">—</strong></div><div><span>有效樣本數</span><strong id="corrScoreN">—</strong></div><div><span>目前篩選結果</span><strong id="corrScoreDesc">—</strong></div></div>
+          <div class="chart-body canvas-wrap scatter-wrap"><canvas id="chart-q4" height="330"></canvas><div class="canvas-tooltip" id="tip-q4"></div></div>
+          <div class="chart-legend type-legend" id="legend-q4"></div>
+          <div class="chart-footnote">相關係數反映單調關聯，不代表收藏人數增加會直接造成評分提高。</div>
+        </article>
+        <article class="chart-card span-2" id="card-q5">
+          <div class="chart-header"><div><div class="chart-kicker">QUESTION 05</div><h3>評論推薦率 TOP 10</h3><p>僅納入評論總數達 50 則以上的作品。</p></div><span class="chart-type">觀眾推薦</span></div>
+          <div class="chart-body" id="chart-q5"></div>
+          <div class="chart-footnote action-hint">↗ 點擊任一作品，即可查看封面與詳細資料。推薦率＝Recommended ÷ Total_Reviews。</div>
+        </article>
+      </div>
+    </section>
+
+    <section class="analysis-section" id="attributes">
+      <div class="section-heading">
+        <div><div class="eyebrow">02 — ATTRIBUTES & INDUSTRY</div><h2>作品屬性與產業分析</h2><p>從原作來源、製作公司、年齡分級與集數特徵觀察作品差異。</p></div>
+        <span class="section-index">02 / 02</span>
+      </div>
+      <div class="chart-grid">
+        <article class="chart-card" id="card-q6">
+          <div class="chart-header"><div><div class="chart-kicker">QUESTION 06</div><h3>原作來源｜平均收藏人數</h3><p>比較各原作來源作品的平均收藏規模。</p></div><span class="chart-type">作品來源</span></div>
+          <div class="chart-body" id="chart-q6"></div>
+          <div class="chart-footnote">排除 Unknown；各來源按符合目前篩選條件的作品計算。</div>
+        </article>
+        <article class="chart-card" id="card-q7">
+          <div class="chart-header"><div><div class="chart-kicker">QUESTION 07</div><h3>原作來源｜整體最愛比例</h3><p>以 0% 為起點，自動調整上限，讓不同來源的比例差異更清楚。</p></div><span class="chart-type">觀眾偏好</span></div>
+          <div class="chart-body" id="chart-q7"></div>
+          <div class="chart-footnote">不是單部 Favorite_Rate 的算術平均；保留 Unknown 與 Original 分類。</div>
+        </article>
+        <article class="chart-card span-2" id="card-q8">
+          <div class="chart-header"><div><div class="chart-kicker">QUESTION 08</div><h3>作品產量前十公司｜平均收藏比較</h3><p>先依作品數量選出前十家公司，再比較各公司每部作品的平均收藏；可切換排序，名次不代表公司品質排名。</p></div><span class="chart-type">製作公司</span></div>
+          <div class="chart-body" id="chart-q8"></div>
+          <div class="chart-footnote">排除 Unknown 製作公司；藍色長條為作品數量、綠色長條為平均收藏，兩項各自依最大值縮放。平均評分另作口碑參考；收藏及評分都不等同客觀製作品質。</div>
+        </article>
+        <article class="chart-card" id="card-q9">
+          <div class="chart-header"><div><div class="chart-kicker">QUESTION 09</div><h3>年齡分級分布</h3><p>各年齡分級的作品數量及佔比。</p></div><span class="chart-type">作品分級</span></div>
+          <div class="chart-body" id="chart-q9"></div>
+          <div class="chart-footnote">已排除 Rating = Unknown 與 Rx - Hentai；僅比較五種有效分級。</div>
+        </article>
+        <article class="chart-card" id="card-q10">
+          <div class="chart-header"><div><div class="chart-kicker">QUESTION 10</div><h3>總集數與收藏人數</h3><p>觀察作品篇幅與收藏規模是否存在關聯。</p></div><span class="chart-type">關聯分析</span></div>
+          <div class="correlation-strip compact-correlation"><div><span>Spearman 相關係數</span><strong id="corrEpisodes">—</strong></div><div><span>有效樣本數</span><strong id="corrEpisodesN">—</strong></div></div>
+          <div class="chart-body canvas-wrap scatter-wrap"><canvas id="chart-q10" height="300"></canvas><div class="canvas-tooltip" id="tip-q10"></div></div>
+          <div class="chart-footnote">排除集數缺漏；收藏人數採對數刻度，點擊作品可查看詳細資料。</div>
+        </article>
+      </div>
+    </section>
+
+    <section class="methodology-section" id="methodology">
+      <div class="section-heading"><div><div class="eyebrow">ABOUT THE DATA</div><h2>資料來源與計算說明</h2><p>讓每項統計都有清楚的欄位定義與篩選依據。</p></div></div>
+      <div class="method-grid">
+        <article class="method-card"><span class="method-number">01</span><h3>資料來源</h3><p>使用提供的 <strong>MAL_Anime_Cleaned_For_PowerBI.xlsx</strong>，工作表為 Anime_Data，原始資料共 15,262 部作品、40 個欄位。網站分析前移除 Type = Unknown（1 部）、Rating = Unknown（140 部）及 Rating = Rx - Hentai（1 部），共排除 142 部，納入分析 15,120 部。</p></article>
+        <article class="method-card"><span class="method-number">02</span><h3>預設篩選</h3><p>網站全域資料先排除 Type = Unknown、Rating = Unknown 及 Rx - Hentai；集數範圍包含「100 集以下」與「超過 100 集」，故集數空白不納入初始分析。</p></article>
+        <article class="method-card"><span class="method-number">03</span><h3>比例計算</h3><p>市場佔比＝分類作品數 ÷ 目前符合條件作品數。整體最愛比例＝分類總 Favorites ÷ 分類總 Members。</p></article>
+        <article class="method-card"><span class="method-number">04</span><h3>關聯分析</h3><p>使用 Spearman 等級相關係數衡量單調關聯。相關不等於因果；圖表會同步顯示有效樣本數。</p></article>
+      </div>
+      <div class="data-note"><span class="note-icon">i</span><div><strong>解讀提醒</strong><p>本儀表板呈現的是提供資料集中的 MyAnimeList 作品資訊與觀眾指標，並非整體日本動畫產業的官方市場統計。套用篩選器後，所有圖表與 KPI 皆以目前符合條件的作品為母體；個別題目另有明示的題目篩選（例如評論數至少 50 則）。</p></div></div>
+    </section>
+
+    <footer class="site-footer">
+      <div class="footer-brand"><span class="brand-mark small-mark"><i></i><i></i><i></i></span><strong>ANIME DATA INSIGHTS</strong></div>
+      <span>日本動畫觀眾口碑與作品屬性分析</span>
+      <span class="footer-right">Interactive Dashboard · V1.5</span>
+    </footer>
+  </main>
+
+  <div class="tooltip-global" id="globalTooltip" role="tooltip"></div>
+  <div class="modal-backdrop" id="detailModal" aria-hidden="true">
+    <section class="detail-modal" role="dialog" aria-modal="true" aria-labelledby="modalTitle">
+      <button class="modal-close" id="closeModal" aria-label="關閉">×</button>
+      <div class="modal-eyebrow">ANIME TITLE DETAILS</div>
+      <div class="detail-hero">
+        <div class="detail-cover-wrap" id="detailCoverWrap" aria-live="polite">
+          <div class="cover-placeholder" id="coverPlaceholder"><span class="cover-placeholder-mark">▣</span><span id="coverStatus">開啟作品時才會載入封面</span><button class="cover-retry" id="retryCover" type="button" hidden>重新載入封面</button></div>
+          <img id="detailCover" alt="動畫封面" hidden />
+        </div>
+        <div class="detail-hero-copy">
+          <div class="modal-title-row"><div><h2 id="modalTitle">作品名稱</h2><p id="modalSubtitle"></p></div><span class="modal-type" id="modalType"></span></div>
+          <div class="detail-tags" id="modalTags"></div>
+          <p class="cover-source-note" id="coverSourceNote">TOP 10 封面採固定作品對照；點開作品才載入圖片。圖片由來源網站託管，需要網路連線。</p>
+        </div>
+      </div>
+      <div class="detail-metrics" id="modalMetrics"></div>
+      <div class="detail-actions"><button class="btn btn-primary" id="modalFilter">清除此作品篩選</button><button class="btn btn-quiet" id="modalCloseBottom">關閉</button></div>
+    </section>
+  </div>
+
+  <script src="anime-data.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>
